@@ -59,6 +59,36 @@ void loop()
             Serial.println(">> System: Blinking completed. LED is OFF.");
 
         }
+        //Advanced Feature:PWM Breathing Effect
+        else if (input.equalsIgnoreCase("BREATHE"))
+        {
+            /* code */
+            //Repeat the breath cycle 3 times
+            for (int time = 0; time < 3; time++)
+            {
+                /* code */
+                //Fade IN: Gradually increase duty cycle from 0 to 255
+                for (int dutyCycle  = 0; dutyCycle <=255; dutyCycle++)
+                {
+                    /* code */
+                    analogWrite(LED_PIN,dutyCycle);//Output PWM signal
+                    delay(5);//short delay for smooth transition
+                }
+                //Fade OUT: Gradually decrease duty cycle from 255 to 0
+                for (int dutyCycle = 255; dutyCycle >= 0; dutyCycle--)
+                {
+                    /* code */
+                    analogWrite(LED_PIN,dutyCycle);
+                    delay(5);
+                }
+                //Rest interval between human-like breaths
+                delay(300);
+            }
+            //Ensure the LED is completely OFF after the effect
+            digitalWrite(LED_PIN,LOW);
+            Serial.println(">>Sysyem: Breathing cycle completed.");
+        }
+        
        //Handle invalid or unknown commands
        else
        {
