@@ -6,6 +6,7 @@ This project implements a robust **Serial Command Parser** on the ESP32-S3 platf
 -**Case Insensitivity**:Handles commands regardless of letter case(e.g,'ON' or 'on').
 -**Real-time Feedback**:Provides system status and error handing via Serial Monitor.
 -**Robustness**:Integrated 'trim()' logic to handle hidden newline characters.
+-**PWM Breathing Effect**: Simulates organic breathing light using 'analogWrite()' for smooth brightness transitions.
 ## 🛠️ Hardware Requirements
 -**Microcontroller**:ESP32-S3 DevKitC-1
 -**LED**:1x Standard LED (Red/Green)
@@ -25,6 +26,8 @@ This project is developed using **VS Code** with the **PlatformIO** extention.
 Open the Serial Monitor (Baud rate:**115200**)
 -'ON': Turn the LED on.
 -'OFF': Turn the LED off.
+-'BLINK': Trigger a triple-blink alert sequence.
+-'BREATHE': trigger a smooth PWM breathing light effect.
 ## 👤 Author
 -**zoujundong**- Freshman IoT Engineering student at Foshan University.
 -Focus: Embedded Systems,Industrial AIoT,and Robotics.
