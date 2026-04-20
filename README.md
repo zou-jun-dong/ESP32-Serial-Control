@@ -31,3 +31,8 @@ Open the Serial Monitor (Baud rate:**115200**)
 ## 👤 Author
 -**zoujundong**- Freshman IoT Engineering student at Foshan University.
 -Focus: Embedded Systems,Industrial AIoT,and Robotics.
+## 🔄 Architecture Refactoring：Object-Oriented Programming(OOP)
+
+**[ENG]** To improve code maintianability and scalability,the breathing light project has been refactored from a procedural script to an Object-Oriented design.
+-**Decoupling**: All GPIO and ESP32 'ledc' hardware PWM logic are now encapsulated inside a dedicated 'LedController' C++ class.
+-**Clean Main Loop**: The 'main.cpp' is entirely decoupled from hardware details,leaving only a single 'myLed.breath();' call in the main loop. 
